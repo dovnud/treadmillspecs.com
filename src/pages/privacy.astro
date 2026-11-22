@@ -14,7 +14,7 @@ const jsonld = [webPageLd('Privacy policy', '/privacy/', desc, SITE.checked), cr
       <Crumbs crumbs={crumbs} />
       <h1>Privacy</h1>
     </div>
-    <p>TreadmillSpecs.com is a static reference site. Reading a page does not require an account, and the pages do not set an analytics cookie.</p>
+    <p>TreadmillSpecs.com is a static reference site. Reading a page does not require an account. The site uses Google Analytics to count visits, which may set its own cookies.</p>
     <h2>Reminder requests</h2>
     <p>The form on a model page can store a price-drop reminder request. The stored fields are the email address, the model page path, the purpose (“price-drop”), the model name and model slug, the consent sentence you confirmed, the time, and a SHA-256 hash of the IP address. The hash is not the raw IP. The form does not send email and does not start a newsletter.</p>
     <p>If the database is not connected, the request is not stored and the response says so. A duplicate of the same email, purpose, and model is not stored twice. The form also refuses a request that is not from a model page, a request without the consent checkbox, and a request that fills the hidden fax field.</p>
@@ -24,7 +24,7 @@ const jsonld = [webPageLd('Privacy policy', '/privacy/', desc, SITE.checked), cr
     <h2>Contact mail</h2>
     <p>The contact page opens your own email program addressed to {SITE.email}. That page does not receive or store the message. Whatever you send sits in your mail provider and in the inbox for that address.</p>
     <h2>Cookies, logs, and Amazon</h2>
-    <p>The site does not run advertising scripts. Cloudflare, which hosts the site, may keep standard request logs. Amazon may set cookies if you follow a product or search link. Those cookies are Amazon’s. This site does not read them.</p>
+    <p>We use Google AdSense to show ads on this site. Google and its partners may use cookies to serve ads based on your visits to this and other websites. You can opt out of personalized advertising at <a href="https://www.google.com/settings/ads">Google's Ads Settings</a>. Third-party vendors and ad networks may also place and read cookies, or use web beacons, in connection with the ads shown here. Cloudflare, which hosts the site, may keep standard request logs. Amazon may set cookies if you follow a product or search link. Those cookies are Amazon’s. This site does not read them.</p>
     <h2>Requests</h2>
     <p>To ask what was stored for your email, or to ask for it to be deleted, write to <a href={`mailto:${SITE.email}`}>{SITE.email}</a>. Say the address you typed into the reminder form. There is no account page to sign in to.</p>
   </div>
