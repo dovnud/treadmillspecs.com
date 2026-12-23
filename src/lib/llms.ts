@@ -24,7 +24,7 @@ export function llmsTxt(): string {
     '',
     '## Tools and lists',
     '',
-    `- [Will it fit](${abs('/will-it-fit/')}): room, ceiling, and user height against published footprint and published clearances.`,
+    `- [Will it fit](${abs('/will-it-fit/')}): room, doorway, ceiling, and user height against published footprint and published clearances.`,
     `- [Best for small spaces](${abs('/compare/best-for-small-spaces/')}): unfolded length times width.`,
     `- [Best for low ceilings](${abs('/compare/best-for-low-ceilings/')}): unfolded height, plus published ceiling rules.`,
     `- [Smallest folding footprints](${abs('/compare/smallest-folding-footprints/')}): models the manufacturer says fold, ranked by published floor area. No price cutoff.`,

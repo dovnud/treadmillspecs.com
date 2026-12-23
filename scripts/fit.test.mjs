@@ -25,6 +25,16 @@ const floor = visionFit.checks.find((c) => c.id === 'floor');
 if (!floor.detail.includes('79')) throw new Error('Vision fit should use the larger 79 inch rear figure');
 if (floor.status !== 'fail') throw new Error('170 inch room is short of 68+24+79');
 
+if (status(f63, { ...tight, roomL: 120, doorW: 32 }, 'door') !== 'fail') throw new Error('F63 published width 34 should fail a 32 inch doorway');
+if (status(f63, { ...tight, roomL: 120, doorW: 36 }, 'door') !== 'pass') throw new Error('F63 published width 34 should pass a 36 inch doorway');
+if (status(f63, { ...tight, roomL: 120 }, 'door') !== undefined) throw new Error('Door check stays off when no doorway is entered');
+if (status(f63, { roomL: 60, roomW: 60, ceiling: 96, userH: 70, mode: 'stored', doorW: 30 }, 'door') !== 'fail') {
+  throw new Error('F63 folded width 34 should fail a 30 inch doorway in stored mode');
+}
+if (status(f63, { roomL: 60, roomW: 60, ceiling: 96, userH: 70, mode: 'stored', doorW: 36 }, 'door') !== 'pass') {
+  throw new Error('F63 folded width 34 should pass a 36 inch doorway in stored mode');
+}
+
 const t9 = getModel('bowflex-t9');
 const t9floor = evaluateFit(t9, { roomL: 77.2, roomW: 37, ceiling: 120, userH: 68, mode: 'use' });
 if (t9floor.checks.find((c) => c.id === 'floor').status !== 'fail') throw new Error('T9 fit length should be the larger 78 inch figure');

@@ -8,6 +8,7 @@ export type FitInput = {
   ceiling: number;
   userH: number;
   userW?: number;
+  doorW?: number;
   mode: FitMode;
 };
 
@@ -87,6 +88,15 @@ export function evaluateFit(model: Model, input: FitInput): FitResult {
     status: floorOk ? 'pass' : 'fail',
     detail: `The check needs a clear rectangle of ${round(needL)}" × ${round(needW)}". ${clearanceBits.join(' ')} The rectangle may sit either way in the ${round(input.roomL)}" × ${round(input.roomW)}" room. ${c && applyClearance ? c.summary : ''}`.trim(),
   });
+
+  if (input.doorW != null) {
+    checks.push({
+      id: 'door',
+      title: stored ? 'Folded width through the doorway' : 'Machine width through the doorway',
+      status: box.w <= input.doorW ? 'pass' : 'fail',
+      detail: `Published ${stored ? 'folded' : 'machine'} width is ${round(box.w)}". The entered doorway is ${round(input.doorW)}". The width is the side that crosses the doorway when the machine moves length first, in the ${stored ? 'folded' : 'unfolded'} state. The height of the doorway and any turn after it are not checked.`,
+    });
+  }
 
   const heightOk = box.h <= input.ceiling;
   checks.push({
