@@ -39,25 +39,29 @@ for (const m of models) {
   }
 }
 
-const dates = {
-  '/': CHECKED,
-  '/models/': CHECKED,
-  '/will-it-fit/': CHECKED,
-  '/compare/': CHECKED,
-  '/compare/best-for-small-spaces/': CHECKED,
-  '/compare/best-for-low-ceilings/': CHECKED,
-  '/compare/smallest-folding-footprints/': CHECKED,
-  '/how-we-verify/': CHECKED,
-  '/about/': CHECKED,
-  '/contact/': CHECKED,
-  '/privacy/': CHECKED,
-  '/terms/': CHECKED,
-  '/affiliate-disclosure/': CHECKED,
-};
-for (const m of models) dates[`/models/${m.slug}/`] = CHECKED;
-for (const b of brands()) dates[`/brands/${b.slug}/`] = CHECKED;
-for (const p of pairs()) dates[`/compare/${p.slug}/`] = CHECKED;
-writeFileSync('src/data/page-dates.json', JSON.stringify(dates, null, 2) + '\n');
+/* Sitemap lastmod policy (fixed Dec 23, 2026): src/data/page-dates.json is a
+   hand-kept record of each page's last real content change, proven from the
+   git history or the round records. It is NOT generated from CHECKED: CHECKED
+   is the spec-data verification date, not a page-change date, and stamping
+   every page with it taught Google to ignore the dates. When you change a
+   page's content, add or update its entry in page-dates.json in the same
+   commit. Pages with no entry get no <lastmod> (astro.config.mjs deletes it),
+   which is the honest answer when no change date is proven. This script only
+   validates the file; it never writes it. */
+const pageDates = JSON.parse(readFileSync('src/data/page-dates.json', 'utf8'));
+const knownPaths = new Set([
+  '/', '/models/', '/will-it-fit/', '/compare/',
+  '/compare/best-for-small-spaces/', '/compare/best-for-low-ceilings/',
+  '/compare/smallest-folding-footprints/', '/how-we-verify/', '/about/',
+  '/contact/', '/privacy/', '/terms/', '/affiliate-disclosure/',
+]);
+for (const m of models) knownPaths.add(`/models/${m.slug}/`);
+for (const b of brands()) knownPaths.add(`/brands/${b.slug}/`);
+for (const p of pairs()) knownPaths.add(`/compare/${p.slug}/`);
+for (const [pathKey, value] of Object.entries(pageDates)) {
+  if (!knownPaths.has(pathKey)) errors.push(`page-dates.json: unknown path ${pathKey}`);
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) errors.push(`page-dates.json: bad date for ${pathKey}: ${value}`);
+}
 
 const pairSlugs = new Set(pairs().map((p) => p.slug));
 const indexed = JSON.parse(readFileSync('./src/data/indexed-comparisons.json', 'utf8'));
